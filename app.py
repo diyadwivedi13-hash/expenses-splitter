@@ -20,7 +20,7 @@ def get_group_expenses(group_id):
     cursor = connection.cursor()
 
     cursor.execute(
-        "SELECT * FROM expenses WHERE group_id = ? ORDER BY id",
+        "SELECT * FROM expenses WHERE group_id = %s ORDER BY id",
         (group_id,)
     )
     records = cursor.fetchall()
@@ -31,7 +31,7 @@ def get_group_expenses(group_id):
             """
             SELECT person_name, amount
             FROM expense_splits
-            WHERE expense_id = ?
+            WHERE expense_id = %s
             """,
             (record["id"],)
         )
@@ -57,7 +57,7 @@ def get_one_group_expense(expense_id, group_id):
     connection = get_connection()
     cursor = connection.cursor()
     cursor.execute(
-        "SELECT * FROM expenses WHERE id = ? AND group_id = ?",
+        "SELECT * FROM expenses WHERE id = %s AND group_id = %s",
         (expense_id, group_id)
     )
     record = cursor.fetchone()
@@ -70,7 +70,7 @@ def get_one_group_expense(expense_id, group_id):
         """
         SELECT person_name, amount
         FROM expense_splits
-        WHERE expense_id = ?
+        WHERE expense_id = %s
         """,
         (expense_id,)
     )

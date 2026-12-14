@@ -1,4 +1,3 @@
-
 # Expense Splitter
 
 Expense Splitter is a web application built using Python and Flask that helps groups manage shared expenses and calculate who owes whom.
@@ -22,31 +21,42 @@ Expense Splitter is a web application built using Python and Flask that helps gr
 
 - Python
 - Flask
-- SQLite
+- PostgreSQL (Neon)
+- Psycopg
 - HTML
 - CSS
 - JavaScript
 
-## How to Run the Project
+## How to Run Locally
 
 1. Install Python.
-2. Open the project folder in VS Code.
-3. Open the terminal.
+2. Clone this repository.
+3. Open the project folder in VS Code.
 4. Install the required packages:
 
+   ```bash
    pip install -r requirements.txt
+   ```
 
-5. Start the application:
+5. Create a `.env` file in the project folder and add your Neon database connection string:
 
+   ```env
+   DATABASE_URL=your_neon_connection_string
+   ```
+
+6. Start the application:
+
+   ```bash
    python app.py
+   ```
 
-6. Open this address in your browser:
-
-   http://127.0.0.1:5000
+7. Open `http://127.0.0.1:5000` in your browser.
 
 ## Database
 
-The project uses SQLite to store groups, people, expenses, and expense split details.
+The application uses Neon PostgreSQL to store groups, people, expenses, and expense split details.
+
+Keep your `.env` file private. Never upload database credentials to GitHub.
 
 ## Project Status
 
