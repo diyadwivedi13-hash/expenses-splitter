@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Splitter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            color: #202044;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .navbar h2 {
+            color: #5145cd;
+            font-size: 23px;
+        }
+
+        .navbar span {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: 78vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .card {
+            background: white;
+            max-width: 850px;
+            width: 100%;
+            padding: 55px 45px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(55, 48, 130, 0.08);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eeecff;
+            color: #5145cd;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .card h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: #5145cd;
+        }
+
+        .description {
+            color: #707080;
+            line-height: 1.8;
+            max-width: 580px;
+            margin: 0 auto 32px;
+            font-size: 16px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .feature {
+            background: #f7f6ff;
+            padding: 20px 10px;
+            border: 1px solid #eeecff;
+            border-radius: 13px;
+            font-size: 14px;
+            color: #444;
+            transition: 0.2s;
+        }
+
+        .feature:hover {
+            background: #eeecff;
+            transform: translateY(-3px);
+        }
+
+        .feature .emoji {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .start-button {
+            display: inline-block;
+            background: #5145cd;
+            color: white;
+            padding: 15px 32px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .start-button:hover {
+            background: #4035ad;
+            transform: translateY(-2px);
+        }
+
+        .note {
+            color: #888;
+            font-size: 13px;
+            margin-top: 17px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .navbar span {
+                font-size: 12px;
+            }
+
+            .card {
+                padding: 38px 20px;
+            }
+
+            .card h1 {
+                font-size: 31px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 25px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>SplitWise</h2>
+        <span>Simple • Fast • Fair</span>
+    </nav>
+
+    <section class="hero">
+        <div class="card">
+
+            <div class="tag">SMART GROUP EXPENSE MANAGEMENT</div>
+
+            <h1>
+                Split Expenses <span class="highlight">Easily.</span>
+            </h1>
+
+            <p class="description">
+                Manage shared expenses without the confusion.
+                Add group members, divide costs using different
+                methods, and automatically calculate who owes whom.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span class="emoji">👥</span>
+                    Multiple People
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">💰</span>
+                    Multiple Expenses
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">⚖️</span>
+                    Equal Split
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">💵</span>
+                    Exact Amount
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">📊</span>
+                    Percentage Split
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">🔢</span>
+                    Shares / Ratio
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">👤</span>
+                    Selected People
+                </div>
+
+                <div class="feature">
+                    <span class="emoji">💸</span>
+                    Smart Settlement
+                </div>
+
+            </div>
+
+            <a href="/group" class="start-button">
+                Create New Group →
+            </a>
+
+            <p class="note">
+                Make group expenses simple, organised and fair.
+            </p>
+
+        </div>
+    </section>
+
+    <footer>
+        Expense Splitter Project | Manage expenses together.
+    </footer>
+
+</body>
+</html>

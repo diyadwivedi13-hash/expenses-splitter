@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Expense - Expense Splitter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f5ff;
+            color: #292544;
+            min-height: 100vh;
+            padding: 30px 16px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 25px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(65, 45, 120, 0.09);
+        }
+
+        .top-label {
+            display: inline-block;
+            background: #eeeaff;
+            color: #6846c6;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #39266f;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #77738b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #39334f;
+        }
+
+        input:not([type="checkbox"]), select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dedbea;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fff;
+            color: #292544;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #7955d9;
+            box-shadow: 0 0 0 3px rgba(121, 85, 217, 0.12);
+        }
+
+        .section {
+            display: none;
+            background: #f9f7ff;
+            border: 1px solid #ece6ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        .section h3 {
+            color: #513a91;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .section p {
+            color: #77738b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .section label {
+            margin-top: 14px;
+        }
+
+        .hint {
+            color: #77738b;
+            font-size: 13px;
+        }
+
+        .person-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9e4f5;
+        }
+
+        .person-row:last-child {
+            border-bottom: none;
+        }
+
+        .person-row label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .person-row input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            accent-color: #704bd1;
+            cursor: pointer;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        button, .cancel {
+            flex: 1;
+            border: none;
+            border-radius: 9px;
+            padding: 14px 18px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        button {
+            background: #704bd1;
+            color: white;
+        }
+
+        button:hover {
+            background: #5936b5;
+        }
+
+        .cancel {
+            background: #eeeaf7;
+            color: #51466e;
+        }
+
+        .cancel:hover {
+            background: #e2dcf0;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 23px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <span class="top-label">EXPENSE MANAGEMENT</span>
+
+    <h1>Edit Expense</h1>
+
+    <p class="subtitle">
+        Update your expense details and split preferences.
+        Save your changes when you're finished.
+    </p>
+
+    <form method="POST" action="{{ url_for('edit_expense', expense_id=expense['id']) }}">
+
+        <label for="expense_name">Expense Name</label>
+        <input
+            id="expense_name"
+            type="text"
+            name="expense_name"
+            value="{{ expense['name'] }}"
+            required
+        >
+
+        <label for="amount">Total Amount (₹)</label>
+        <input
+            id="amount"
+            type="number"
+            name="amount"
+            min="0.01"
+            step="0.01"
+            value="{{ expense['amount'] }}"
+            required
+        >
+
+        <label for="paid_by">Paid By</label>
+        <select id="paid_by" name="paid_by" required>
+            {% for person in people %}
+                <option value="{{ person }}"
+                    {% if person == expense['paid_by'] %}selected{% endif %}>
+                    {{ person }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="split_method">Split Method</label>
+        <select
+            id="split_method"
+            name="split_method"
+            onchange="showSplitSection()"
+            required
+        >
+            <option value="equal" {% if expense['split_method'] == 'equal' %}selected{% endif %}>Equal</option>
+            <option value="exact" {% if expense['split_method'] == 'exact' %}selected{% endif %}>Exact Amount</option>
+            <option value="percentage" {% if expense['split_method'] == 'percentage' %}selected{% endif %}>Percentage</option>
+            <option value="shares" {% if expense['split_method'] == 'shares' %}selected{% endif %}>Shares / Ratio</option>
+            <option value="selected" {% if expense['split_method'] == 'selected' %}selected{% endif %}>Selected People</option>
+        </select>
+
+        <div id="equal_section" class="section">
+            <h3>Equal Split</h3>
+            <p>
+                The total expense will be divided equally among
+                all group members.
+            </p>
+        </div>
+
+        <div id="exact_section" class="section">
+            <h3>Exact Amount</h3>
+            <p>Enter the amount each person should pay.</p>
+
+            {% for person in people %}
+                <label for="exact_{{ person }}">{{ person }}</label>
+                <input
+                    id="exact_{{ person }}"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    name="exact_{{ person }}"
+                    value="{{ expense['splits'].get(person, 0) }}"
+                >
+            {% endfor %}
+        </div>
+
+        <div id="percentage_section" class="section">
+            <h3>Percentage Split</h3>
+            <p>Enter each person's percentage of the total expense.</p>
+
+            {% for person in people %}
+                <label for="percentage_{{ person }}">{{ person }} (%)</label>
+                <input
+                    id="percentage_{{ person }}"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    name="percentage_{{ person }}"
+                    value="{{ ((expense['splits'].get(person, 0) / expense['amount']) * 100) if expense['amount'] else 0 }}"
+                >
+            {% endfor %}
+        </div>
+
+        <div id="shares_section" class="section">
+            <h3>Shares / Ratio</h3>
+            <p class="hint">
+                Existing split amounts are prefilled as starting
+                share values. You can change them.
+            </p>
+
+            {% for person in people %}
+                <label for="shares_{{ person }}">{{ person }}</label>
+                <input
+                    id="shares_{{ person }}"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    name="shares_{{ person }}"
+                    value="{{ expense['splits'].get(person, 0) }}"
+                >
+            {% endfor %}
+        </div>
+
+        <div id="selected_section" class="section">
+            <h3>Selected People</h3>
+            <p>Select the people who should share this expense.</p>
+
+            {% for person in people %}
+                <div class="person-row">
+                    <label for="selected_{{ person }}">{{ person }}</label>
+                    <input
+                        id="selected_{{ person }}"
+                        type="checkbox"
+                        name="selected_{{ person }}"
+                        value="yes"
+                        {% if expense['splits'].get(person, 0) > 0 %}checked{% endif %}
+                    >
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Save Changes</button>
+
+            <a class="cancel" href="{{ url_for('settlement') }}">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+<script>
+function showSplitSection() {
+
+    const method = document.getElementById("split_method").value;
+
+    document.querySelectorAll(".section").forEach(section => {
+
+        const isActive = section.id === method + "_section";
+
+        section.style.display = isActive ? "block" : "none";
+
+        // Disable inputs inside hidden sections
+        section.querySelectorAll("input, select, textarea").forEach(input => {
+            input.disabled = !isActive;
+        });
+
+    });
+}
+
+window.addEventListener("DOMContentLoaded", showSplitSection);
+</script>
+
+</body>
+</html>

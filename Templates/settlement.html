@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settlement - Expense Splitter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #292344;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(50, 35, 100, 0.07);
+        }
+
+        .navbar h2 {
+            color: #6d4aff;
+            font-size: 22px;
+        }
+
+        .navbar span {
+            color: #77738b;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #292344;
+        }
+
+        .title p {
+            color: #77738b;
+            line-height: 1.6;
+        }
+
+        .section {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(70, 50, 130, 0.07);
+        }
+
+        .section h2 {
+            margin-bottom: 22px;
+            font-size: 21px;
+            color: #332b50;
+        }
+
+        .balances {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+        }
+
+        .balance-card {
+            background: #faf9ff;
+            border: 1px solid #ece8fa;
+            padding: 22px 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .balance-card h3 {
+            margin-bottom: 12px;
+            color: #40395b;
+            overflow-wrap: anywhere;
+        }
+
+        .amount {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .receive {
+            color: #16803c;
+        }
+
+        .pay {
+            color: #c62828;
+        }
+
+        .balance-card small {
+            display: block;
+            margin-top: 8px;
+            color: #77738b;
+        }
+
+        .settlement-card {
+            background: #f8f6ff;
+            border: 1px solid #e9e3ff;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .settlement-card strong {
+            font-size: 17px;
+            color: #6746df;
+        }
+
+        .settlement-card .amount {
+            display: inline-block;
+            margin-top: 8px;
+            color: #292344;
+            font-size: 22px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .primary {
+            background: #7454ed;
+            color: white;
+        }
+
+        .secondary {
+            background: #eeeaff;
+            color: #6746df;
+        }
+
+        .button:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .empty {
+            text-align: center;
+            color: #16803c;
+            background: #f0fff5;
+            border: 1px solid #d7f5e1;
+            border-radius: 10px;
+            padding: 22px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 6%;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .title h1 {
+                font-size: 27px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .balances {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Expense Splitter</h2>
+        <span>Final Settlement</span>
+    </nav>
+
+    <div class="container">
+
+        <div class="title">
+            <h1>Final Settlement</h1>
+            <p>Here is the final calculation of your group expenses.</p>
+        </div>
+
+        <!-- INDIVIDUAL BALANCES -->
+
+        <div class="section">
+
+            <h2>Individual Balances</h2>
+
+            <div class="balances">
+
+                {% for person, balance in balances.items() %}
+
+                    <div class="balance-card">
+
+                        <h3>{{ person }}</h3>
+
+                        {% if balance > 0.01 %}
+
+                            <p class="amount receive">
+                                +₹{{ "%.2f"|format(balance) }}
+                            </p>
+
+                            <small>Will receive</small>
+
+                        {% elif balance < -0.01 %}
+
+                            <p class="amount pay">
+                                -₹{{ "%.2f"|format(balance|abs) }}
+                            </p>
+
+                            <small>Needs to pay</small>
+
+                        {% else %}
+
+                            <p class="amount">
+                                ₹0.00
+                            </p>
+
+                            <small>Settled</small>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- WHO PAYS WHOM -->
+
+        <div class="section">
+
+            <h2>Who Pays Whom?</h2>
+
+            {% if transactions %}
+
+                {% for transaction in transactions %}
+
+                    <div class="settlement-card">
+
+                        <strong>{{ transaction["from"] }}</strong>
+
+                        needs to pay
+
+                        <strong>{{ transaction["to"] }}</strong>
+
+                        <br>
+
+                        <span class="amount">
+                            ₹{{ "%.2f"|format(transaction["amount"]) }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+                    All expenses are already settled.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- NAVIGATION BUTTONS -->
+
+        <div class="buttons">
+
+            <a href="/add-expense" class="button secondary">
+                Add Another Expense
+            </a>
+
+            <a href="/new-group" class="button primary">
+                Create New Group
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

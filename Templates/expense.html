@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - Expense Splitter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #25213b;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(50, 35, 100, 0.07);
+        }
+
+        .navbar h2 {
+            color: #6d4aff;
+            font-size: 22px;
+        }
+
+        .navbar a {
+            color: #6d4aff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 40px 18px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 720px;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(70, 50, 130, 0.09);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #292344;
+        }
+
+        .description {
+            color: #77738b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #38334f;
+        }
+
+        input:not([type="checkbox"]),
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd8ef;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fff;
+            color: #292344;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #8062ff;
+            box-shadow: 0 0 0 3px rgba(128, 98, 255, 0.12);
+        }
+
+        .split-box {
+            background: #f8f6ff;
+            border: 1px solid #e9e3ff;
+            padding: 23px;
+            border-radius: 12px;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .split-box h3 {
+            color: #6746df;
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .split-box p {
+            color: #77738b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .person-input {
+            margin-bottom: 16px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 14px;
+        }
+
+        .checkbox-row input {
+            width: 17px;
+            height: 17px;
+            accent-color: #7655f5;
+            cursor: pointer;
+        }
+
+        .checkbox-row label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #7454ed;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #5e3ed0;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #7051e8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            color: #89849d;
+            font-size: 13px;
+            padding: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 24px 19px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .navbar {
+                padding: 17px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Expense Splitter</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+
+            <h1>Add an Expense</h1>
+
+            <p class="description">
+                Enter the expense details and choose how the cost
+                should be divided among your group members.
+            </p>
+
+            <form method="POST" action="/expense">
+
+                <div class="form-group">
+                    <label>Expense Name</label>
+                    <input
+                        type="text"
+                        name="expense_name"
+                        placeholder="Example: Dinner"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Total Amount (₹)</label>
+                    <input
+                        type="number"
+                        name="amount"
+                        placeholder="Example: 1200"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Paid By</label>
+                    <select name="paid_by" required>
+                        <option value="">Select Person</option>
+
+                        {% for person in people %}
+                            <option value="{{ person }}">
+                                {{ person }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Split Method</label>
+
+                    <select
+                        name="split_method"
+                        id="split_method"
+                        onchange="showSplitSection()"
+                        required
+                    >
+                        <option value="equal">Equal Split</option>
+                        <option value="exact">Exact Amount</option>
+                        <option value="percentage">Percentage</option>
+                        <option value="shares">Shares / Ratio</option>
+                        <option value="selected">Selected People</option>
+                    </select>
+                </div>
+
+                <div id="equal-section" class="split-box">
+                    <h3>Equal Split</h3>
+                    <p>
+                        The total expense will be divided equally
+                        among all group members.
+                    </p>
+                </div>
+
+                <div id="exact-section" class="split-box" style="display:none;">
+                    <h3>Exact Amount</h3>
+                    <p>
+                        Enter the exact amount each person should pay.
+                        The total must match the expense amount.
+                    </p>
+
+                    {% for person in people %}
+                        <div class="person-input">
+                            <label>{{ person }}</label>
+                            <input
+                                type="number"
+                                name="exact_{{ person }}"
+                                min="0"
+                                step="0.01"
+                                placeholder="₹0"
+                            >
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div id="percentage-section" class="split-box" style="display:none;">
+                    <h3>Percentage Split</h3>
+                    <p>
+                        Enter the percentage for each person.
+                        The total must equal 100%.
+                    </p>
+
+                    {% for person in people %}
+                        <div class="person-input">
+                            <label>{{ person }}</label>
+                            <input
+                                type="number"
+                                name="percentage_{{ person }}"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="0%"
+                            >
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div id="shares-section" class="split-box" style="display:none;">
+                    <h3>Shares / Ratio</h3>
+                    <p>
+                        Give each person a number of shares.
+                        For example, 1 : 2 : 1 means the second
+                        person pays twice the share of the first
+                        and third.
+                    </p>
+
+                    {% for person in people %}
+                        <div class="person-input">
+                            <label>{{ person }}</label>
+                            <input
+                                type="number"
+                                name="shares_{{ person }}"
+                                min="0"
+                                step="1"
+                                placeholder="0"
+                            >
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div id="selected-section" class="split-box" style="display:none;">
+                    <h3>Selected People</h3>
+                    <p>
+                        Select only the people who should participate
+                        in this expense.
+                    </p>
+
+                    {% for person in people %}
+                        <div class="checkbox-row">
+                            <input
+                                type="checkbox"
+                                id="selected_{{ loop.index }}"
+                                name="selected_{{ person }}"
+                                value="yes"
+                            >
+
+                            <label for="selected_{{ loop.index }}">
+                                {{ person }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit">Add Expense</button>
+
+            </form>
+
+            <a href="/" class="back-link">Return to Home</a>
+
+        </div>
+    </div>
+
+    <footer>
+        Expense Splitter Project
+    </footer>
+
+    <script>
+        function showSplitSection() {
+            const sections = [
+                "equal",
+                "exact",
+                "percentage",
+                "shares",
+                "selected"
+            ];
+
+            sections.forEach(function(section) {
+                const box = document.getElementById(section + "-section");
+                box.style.display = "none";
+
+                // Disable hidden fields so browser validation
+                // does not block form submission.
+                box.querySelectorAll("input").forEach(function(input) {
+                    input.disabled = true;
+                });
+            });
+
+            const method = document.getElementById("split_method").value;
+            const activeBox = document.getElementById(method + "-section");
+
+            if (activeBox) {
+                activeBox.style.display = "block";
+
+                activeBox.querySelectorAll("input").forEach(function(input) {
+                    input.disabled = false;
+                });
+            }
+        }
+
+        // Set the correct fields when the page first loads.
+        showSplitSection();
+    </script>
+
+</body>
+</html>

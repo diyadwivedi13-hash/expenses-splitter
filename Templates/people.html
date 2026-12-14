@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Group Members - Expense Splitter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            color: #202044;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .navbar h2 {
+            color: #5145cd;
+            font-size: 23px;
+        }
+
+        .navbar a {
+            color: #5145cd;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 45px 18px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 42px;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(55,48,130,0.08);
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            background: #eeecff;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 29px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eeecff;
+            color: #5145cd;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #707080;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .info {
+            background: #f2f0ff;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 27px;
+            color: #5145cd;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .person-row {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8d8e5;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #5145cd;
+            box-shadow: 0 0 0 3px rgba(81,69,205,0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #5145cd;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #4035ad;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            padding: 22px;
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .card {
+                padding: 28px 22px;
+            }
+
+            .card h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Expense Splitter</h2>
+        <a href="/">← Home</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="icon">👥</div>
+
+            <div class="tag">STEP 2 · ADD MEMBERS</div>
+
+            <h1>Group Members</h1>
+
+            <p class="description">
+                Add the names of everyone participating
+                in your expense group.
+            </p>
+
+            <div class="info">
+                👥 Your group will contain
+                <strong>{{ number_of_people }}</strong> people.
+            </div>
+
+            <form method="POST" action="/people">
+
+                <input
+                    type="hidden"
+                    name="number_of_people"
+                    value="{{ number_of_people }}"
+                >
+
+                {% for i in range(number_of_people) %}
+
+                    <div class="person-row">
+
+                        <label for="person{{ i }}">
+                            Person {{ i + 1 }}
+                        </label>
+
+                        <input
+                            type="text"
+                            id="person{{ i }}"
+                            name="person{{ i }}"
+                            placeholder="Enter person's name"
+                            maxlength="50"
+                            required
+                        >
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit">
+                    Create Group & Add Expenses →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Expense Splitter Project | Simple · Fast · Fair
+    </footer>
+
+</body>
+</html>
